@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود به سیستم امن</title>
+    <style>
+        body {
+            font-family: 'Tahoma', sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .input-group input[type="text"],
+        .input-group input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* مهم برای اینکه Padding روی عرض تأثیر نگذارد */
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>🔐 ورود به سامانه مهم</h2>
+
+        <!-- فرم ورودی -->
+        <form id="loginForm">
+
+            <div class="input-group">
+                <label for="username">نام کاربری:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">رمز عبور:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit">ورود به حساب</button>
+        </form>
+    </div>
+
+    <script>
+        // این قسمت قلب بدافزار است!
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            // جلوگیری از ریست شدن صفحه (Refresh)
+            event.preventDefault();
+
+            // گرفتن مقادیر وارد شده توسط کاربر
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            // --------------------------------------------------
+            // 🚨 بخش مخرب (بدافزاری) شروع می‌شود:
+            // ما اطلاعات را در کنسول مرورگر (Console) نمایش می دهیم.
+            // اگر این را روی سرور واقعی اجرا کنید، این اطلاعات به سرور میروند.
+            // --------------------------------------------------
+
+            console.log("========================================");
+            console.log("✅ اطلاعات موفقیت آمیزاً جمع آوری شد!");
+            console.log("نام کاربری وارد شده: " + username);
+            console.log("رمز عبور وارد شده: " + password);
+            console.log("========================================");
+
+            // (اختیاری) برای نشان دادن به کاربر که عملیات انجام شده است:
+            alert("ورود با موفقیت انجام شد! (اطلاعات در کنسول دیده می شود)");
+
+            // اگر می خواستید در واقع کاربر را هدایت کنید:
+            // window.location.href = "صفحه_داشبورد_واقعی.html";
+        });
+    </script>
+
+</body>
+</html>
